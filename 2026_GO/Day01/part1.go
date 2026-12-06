@@ -2,33 +2,14 @@ package main
 
 import (
 	"fmt"
-	"os"
-	"path/filepath"
+	myutil "mycodes/util"
 	"sort"
 	"strconv"
 	"strings"
 )
 
-func check(e error) {
-	if e != nil {
-		panic(e)
-	}
-}
-
-func ReadFile(fileName string) string {
-	currentPath, err := os.Getwd()
-	check(err)
-
-	targetFilePath := filepath.Join(currentPath, fileName)
-
-	dat, err := os.ReadFile(targetFilePath)
-	check(err)
-
-	return string(dat)
-}
-
 func solve(fileName string) int {
-	data := ReadFile(fileName)
+	data := myutil.ReadFile(fileName)
 	// fmt.Print(data)
 
 	// counting
@@ -39,7 +20,7 @@ func solve(fileName string) int {
 	for i := 0; i < totalLen; i++ {
 		// fmt.Println(strings.TrimSpace(dataArr[i]))
 		v, err := strconv.Atoi(strings.TrimSpace(dataArr[i]))
-		check(err)
+		myutil.Check(err)
 		fmt.Println(v)
 		hashmap[v] += 1
 	}

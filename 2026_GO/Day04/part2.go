@@ -2,37 +2,10 @@ package main
 
 import (
 	"fmt"
-	"os"
-	"path/filepath"
+	myutil "mycodes/util"
 	"slices"
 	"strings"
-	"time"
 )
-
-func check(e error) {
-	if e != nil {
-		panic(e)
-	}
-}
-
-func timer(name string) func() {
-	start := time.Now()
-	return func() {
-		fmt.Printf("[%s]: %s\n", name, time.Since(start))
-	}
-}
-
-func ReadFile(fileName string) string {
-	currentPath, err := os.Getwd()
-	check(err)
-
-	targetFilePath := filepath.Join(currentPath, fileName)
-
-	dat, err := os.ReadFile(targetFilePath)
-	check(err)
-
-	return string(dat)
-}
 
 func getMinPattenLen(line string) int {
 
@@ -69,7 +42,7 @@ outer:
 }
 
 func solve(fileName string) int {
-	data := ReadFile(fileName)
+	data := myutil.ReadFile(fileName)
 	data = strings.ReplaceAll(data, "\n", "")
 
 	res := getMinPattenLen(data)
@@ -80,7 +53,7 @@ func solve(fileName string) int {
 }
 
 func main() {
-	defer timer("runtime")()
+	defer myutil.Timer("runtime")()
 	solve("sample2.txt") // answer = 16
 	solve("input.txt")   // answer = 1520
 }
