@@ -1,56 +1,34 @@
 package main
 
 import (
+	"errors"
 	"fmt"
-	"os"
-	"path/filepath"
 	"strings"
 )
 
-func check(e error) {
-	if e != nil {
-		panic(e)
+func getCharFromGrid(r, c int, grid [][]string) (string, error) {
+	LEN := len(grid)
+	if r < 0 || c < 0 || r >= LEN || c >= LEN {
+		return ".", errors.New("Out of bound")
 	}
-}
-
-func ReadFile(fileName string) string {
-	currentPath, err := os.Getwd()
-	check(err)
-
-	targetFilePath := filepath.Join(currentPath, fileName)
-
-	dat, err := os.ReadFile(targetFilePath)
-	check(err)
-
-	return string(dat)
+	return grid[r][c], nil
 }
 
 func getCount(r int, c int, grid [][]string) int {
-	LEN := len(grid)
-
-	// get the max from checking the vertical & horizontal
-	horiLen := LEN - c - 1
-	vertiLen := LEN - r - 1
-	maxLen := min(horiLen, vertiLen)
-
-	// ready to count
 	count := 0
-	for i := 1; i <= maxLen; i++ {
-		topLeft := grid[r][c]
-		topRight := grid[r][c+i]
-		botLeft := grid[r+i][c]
-		botRight := grid[r+i][c+i]
-		if topLeft+topRight+botLeft+botRight == "####" {
-			count += 1
-		}
-	}
+	// count += countNormalSq(r, c, grid)
+	count += countDiamond(r, c, grid)
+	count += countSlantedDiamond(r, c, grid)
+	// count += countAsSlantedTopLeft(r, c, grid)
+	// count += countAsSlantedTopRight(r, c, grid)
+
 	return count
 }
 
 func solve(fileName string) int {
 	data := ReadFile(fileName)
 	fmt.Println(data)
-	fmt.Println(len(data))
+	// fmt.Println(len(data))
 
 	grid := [][]string{}
 
@@ -61,8 +39,8 @@ func solve(fileName string) int {
 
 	LEN := len(grid)
 
-	fmt.Println(grid)
-	fmt.Println(LEN)
+	// fmt.Println(grid)
+	// fmt.Println(LEN)
 
 	res := 0
 
@@ -81,6 +59,6 @@ func solve(fileName string) int {
 }
 
 func main() {
-	solve("sample.txt") // answer = 30
+	solve("sample.txt") // answer = 6
 	// solve("input.txt")  // answer = 290
 }
